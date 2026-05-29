@@ -7781,17 +7781,34 @@ export default {
   generate: function(amount: number) {
     // @ts-ignore
     const Crypto = window.crypto || window.msCrypto; // for IE 11;
-    const keys = new Uint16Array(amount);
-    Crypto.getRandomValues(keys);
-
     const wordlist = this.wordlist;
-    return (
-      Array.from(keys.map(key => key % 2048))
-        // `key` is an element in `keys`, which can only hold Uints;
-        // therefore, it's safe to use as an array index
+    const listSize = wordlist.length; // full EFF/Diceware list: 7776 words
+
+    // Unbiased index selection over the WHOLE list via rejection sampling.
+    // A Uint16 spans 0..65535; 65536 = 8 * 7776 + 3328, so we keep only values
+    // below the largest multiple of listSize (8 * 7776 = 62208) and reject the
+    // rest before taking `% listSize`. (The previous `% 2048` was unbiased but
+    // silently truncated the keyspace to the first 2048 words — ~44 bits for a
+    // 4-word phrase instead of the intended ~51.7 bits; finding F1.)
+    const ceiling = Math.floor(65536 / listSize) * listSize;
+
+    const words: string[] = [];
+    const buffer = new Uint16Array(amount); // refilled until `amount` accepted
+    while (words.length < amount) {
+      Crypto.getRandomValues(buffer);
+      for (let i = 0; i < buffer.length && words.length < amount; i++) {
+        // `i` is a numeric loop counter, safe as an array index
         // eslint-disable-next-line security/detect-object-injection
-        .map(key => wordlist[key])
-        .join("-") // Should still be uniform, since we're just dropping the highest bits
-    );
+        const value = buffer[i];
+        if (value >= ceiling) {
+          continue; // reject to avoid modulo bias
+        }
+        // `value % listSize` is a non-negative integer < listSize, so it is a
+        // safe index into the wordlist.
+        // eslint-disable-next-line security/detect-object-injection
+        words.push(wordlist[value % listSize]);
+      }
+    }
+    return words.join("-");
   }
 };
