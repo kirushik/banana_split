@@ -1,0 +1,211 @@
+{
+  "_comment": "FROZEN golden decode vectors. See FORMAT.md. Do not edit by hand.",
+  "v0": [
+    {
+      "name": "empty",
+      "passphrase": "",
+      "required": 2,
+      "total": 3,
+      "expected": "",
+      "shards": [
+        "{\"t\":\"\",\"r\":2,\"d\":\"801b7217fb760bfccfe254be8eb818d3b406d4d5e3b7f2572c99873f8093ddd17a8\",\"n\":\"6ae5b21ac92d98b207c00edd452d8c9b1f84d2d57ad096be\"}",
+        "{\"t\":\"\",\"r\":2,\"d\":\"8027342fe73c06385e14a96cdcb1f0776833346826b2d9c2aee4a4c05df36115913\",\"n\":\"6ae5b21ac92d98b207c00edd452d8c9b1f84d2d57ad096be\"}",
+        "{\"t\":\"\",\"r\":2,\"d\":\"803c46381c4a0dc491f6fdd25209e8a4dc2f2b43d5be800e9f30459a566c455637a\",\"n\":\"6ae5b21ac92d98b207c00edd452d8c9b1f84d2d57ad096be\"}"
+      ]
+    },
+    {
+      "name": "ascii",
+      "passphrase": "amazing-daring-panda-horror",
+      "required": 2,
+      "total": 3,
+      "expected": "Any questions?",
+      "shards": [
+        "{\"t\":\"Very secret info\",\"r\":2,\"d\":\"8016917539c72ce84a97b3968debe05abe95106e678d4549f6daf18275647693e04\",\"n\":\"c7206b371030530c7ec625a2034902b2f91562b814fe4f52\"}",
+        "{\"t\":\"Very secret info\",\"r\":2,\"d\":\"802d22dcb4a24d45ddfeb9e86d85c7f73107eeb54b4162803d33287695205738dec\",\"n\":\"c7206b371030530c7ec625a2034902b2f91562b814fe4f52\"}",
+        "{\"t\":\"Very secret info\",\"r\":2,\"d\":\"803bb3b48f31629e1069b08dcda02a23b4790b03af0a3f777b9b2f253a53b8e17b4\",\"n\":\"c7206b371030530c7ec625a2034902b2f91562b814fe4f52\"}"
+      ]
+    },
+    {
+      "name": "unicode-emoji",
+      "passphrase": "correct-horse-battery-staple",
+      "required": 2,
+      "total": 3,
+      "expected": "Текст 🍌 secret",
+      "shards": [
+        "{\"t\":\"Это секрет 🔐\",\"r\":2,\"d\":\"801a9ab3942aac8dcbcc561bcad5c7b3bdd8f6d86f2d32c22a1944e4861d9beb273390c099b26d378f92a7186d3329ff0c9\",\"n\":\"10e7b167cc122529c55b0166bd9ca1b6e67a21e52d05e6cb\"}",
+        "{\"t\":\"Это секрет 🔐\",\"r\":2,\"d\":\"8024f4b7284498da56597c1a02556a1ac6bcf30e03f402dfa65c4ad159e289dca93c122e2c84e4f810cba2eda268e0c4294\",\"n\":\"10e7b167cc122529c55b0166bd9ca1b6e67a21e52d05e6cb\"}",
+        "{\"t\":\"Это секрет 🔐\",\"r\":2,\"d\":\"803e6e04bc6e34579d952a15f5d501c2af204f0c28f31d9b2d2f407d5cb8c77e2386238bbf99d3bd65fca1bee75117d2c54\",\"n\":\"10e7b167cc122529c55b0166bd9ca1b6e67a21e52d05e6cb\"}"
+      ]
+    },
+    {
+      "name": "json-breaking-chars",
+      "passphrase": "p@ss-with-\"quote\"",
+      "required": 2,
+      "total": 3,
+      "expected": "He said \"hi\"\n\tand left\\ {x:1}",
+      "shards": [
+        "{\"t\":\"Title \\\"with\\\" \\\\quotes\",\"r\":2,\"d\":\"80149f8b16c622d33828cccbbfcd7459936cb431d5d2d22cb47cc714607c322de71b1287445dff4d1654b3528a017500901\",\"n\":\"965a82dfe7c97660008547d61e34823383104cde60382c49\"}",
+        "{\"t\":\"Title \\\"with\\\" \\\\quotes\",\"r\":2,\"d\":\"80292ed7c311ae2cd44f68350ede5110b77dd6494574317a4ec2fc3cdb125528f6ad9fa1a0d95eb572af825ae0484139534\",\"n\":\"965a82dfe7c97660008547d61e34823383104cde60382c49\"}",
+        "{\"t\":\"Title \\\"with\\\" \\\\quotes\",\"r\":2,\"d\":\"803db15ccf132a76c062b4d09e200d68e48247918519204817e85adb4288c894b630ab4cb355815dee462de2793f5d9e127\",\"n\":\"965a82dfe7c97660008547d61e34823383104cde60382c49\"}"
+      ]
+    },
+    {
+      "name": "long-1024",
+      "passphrase": "five-word-default-passphrase-here",
+      "required": 2,
+      "total": 3,
+      "expected": "🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "shards": [
+        "{\"t\":\"Big secret\",\"r\":2,\"d\":\"8019b98b1de2cb36e597523b5ae07ad1bf212fda981b029ce1b17275642c95784e323071a9dbc16c5fb4010665bc4a303c14605ada6a7c13fd1f50558821f3c1e18e5e4c6bb194f06c238c374396d75bc0a9448197817f4b74c314d2b63be8e0ff32a847b986422b6e4f699128b428c0011f9a073b6f351d728955678af54f6bbdf97e576467b6ac5c81e59f5156ced9d16e7cb295c5b01ae4fcb7cef3affab5813ce34453c94a182bbfa4a97c8ca66e07672b1d07aa16fd66af70c01eb740326bf554d2f49aa9687e594f41fb232eadc5894ad134bd75eb68298cf3869bca0878a437dace5c8186907e6850845d698c7a541f1e8195f58e482a94f90143c00a236124065f9f6bd0344ee6a791afc7ea6d47b7cc2795b4e0eab1dd6d95748eb6b67a21f31b41a3218eacc8ab4a3c2e4ee166309800ac199e823751adb13a9001ec18f3c70e7193fe06ab2c0522fc1eb806f4d84e6caa90d4010d5918dfad4fd77054905daea61aa302f5043c339993302215b109991fb2acde47d8cdb90b486a979739a92011941e65182aa32c88d8074e4f8b1a6d7d046bb5a03132538a255487f905d161d7d563ddb0d4fe4feed922cf5527e867fa3b077d939734073ee7cc16c949ced0fe6793da6a61c72b00511cf1a6a82c603a15af35bd322b9d712708e071354ac936f35bc182f17f283624a2ccc49f94172d14a5c2edb345fb6a0ffad98205538f34fa5f282375067655fb955fd5a660fc6abf8947da42aa73f2cfde91d9a061f3442920e28903522830152dc5f999e01accf791d1476c79d6acf99451952d1ea51dc47e45511e7233c8c5c2453a1f0ac6b775ee5a978f4b8012a653bc7e1139085a978bfde2893f8ac0429a1d0a16645b03c830790c04fffde3f414d00c2dbf85f83b208fec90af9b41987ccc0a57efaa576a01e9565c72fb039aa9aa3bc9b9b9a8452beeac07e2e60cf78f484e3123f65479b90e3c78348311deac869d4dfbd5e1f2b744a1921c28757a6f74874e6219a4ac38ea9b7f7ad64ca501b570d01767766797c5356bafe7b260171d465d802f57a82dfe22c74a4ac32a045d4fac729d0a4bb3b696db3dea51e78b50028d49acbb29a46a778c1935e2cf7a8c05d61153a3fa5fb5efcbfdf34ca2f243dc741ca2011e32d2321274c98506285ac91bf8b7c5e79789fdaa56b24ff30b2848030740f477dbdc23769506dd1300a110b805b07ac79803e29d31ed6bc0598bca98feee7946bc71e70f00c335d532ef727708123f322d6c989b7aa226b93ff120cb6d059604ad31d5d34496d5bc0c9079d7cc214a0bb20f463665405bb3813b5349641429204a58f851c6636061384a1f2a6d0121a6f845e2ff8c8c5b6a3367cfc48e4e466b33f98a7e8fb294c8801c1fa6ba3e665bb86f6c6d1fcaf6aa17e41c0a8a1dbaf1e94a93ce931bf7127f8e43592d4753f21402b9a7d22f0bf1f16f07d5ef67cc94d054b5f256b0d7e19a23440683f70f5dd48b0336e0f701e0550e7e6e8fad6cc48f4019f56e73741099898\",\"n\":\"5e9275a2ae3be3a50d0c7ad9d61ec3fdb5e3e246f4b66320\"}",
+        "{\"t\":\"Big secret\",\"r\":2,\"d\":\"8022b2d7fa1587bdcb2ea4677410e4736fa276c801ab449b2063ddb914bd582e7fe2d215c3a905e1f5944453a54f16d71333a2345fa40bfbd720b2115d2ff8a0f4ae73ed0e43637ff0e24ce28e7e1d40e3328979091cc2ab00e0667631664e63d775f4013d97430522d78d49b5fdcd2cab5a286439f346240ecc7142029d3d88e4775cbdad524a19dce21c17e84c483dfdb8df65b227530f1684038bbf673994a5022656d8c75dd9e6479bbe8eef23cebd6802fb09443fcf1962a4c09a167bdcc6f2a991b8dfcbdfb5f817c5bd8d23d5e94c115269b2744210289400d9ec34e896a3cc9ef4fcf5ab8354be444541635d46b44418bab9a6ac5db2a569c03b18a2a05f545b94582b4e463b02bfec3776e00fa126c503746bd5b54601c86cc853290dd2f7830cdecdaa30cff18d12ec5bd882c7b1e153dcd63b2356cc621706953f34dbb1da0c3b9850d398ddceb1d05bac5dc5928e8859ce3267f3a153e2e50b94c5a5363f1b0160736565d5632f1034a0cdb80728e045ee6ee606e93a1f05504829a769232a94dda56aa9e635ff34200f14a31069ca31131e3e6da24be52f2ac680c59b25ecd701d5293e96e1300c8463e617cc24257758a0f066aeb1244e301d6478d2ed8c7dba6af8a6f5894e8636486e9c28dd2cc047a4053a4493dfc57cb9c0047dfe5aaf79885607c1aec57484d31b41022644d604d90dc0216829f12200a6b30f8496ad3eed152114d47f4f5568a1ba84c651e2233e45cccce546f5bbcc1e13662ad161364e32f3bf63fae31960f5b45fbac91805a92531f74e85e92306f2e302f8f4c7039646fc5d2ae830040751709bdbf58ccfa8f9e49c44c577e32172b09f44502fd7325679988b4c1b3097b9c852301ea820c4f824e6aa2dfdef3725b824b8593972f731060bcbd769e57ceface707680a884558bfae1248fef54a2773d5ebff64bc817fbfeb93f4163cde6db454df38b18765d62ddd403a6d835708add2102ffa032e6c5b09a46284d31bd5478f4ca2160335232be7476c0f15da913683bdbe217e05998906105d7e2f2b2a92d8d3a41a317a023b5aced9b72c2688b09368b3e7c5e4fb828126a4fc05bccef43da4a8f908984a1f382571436d1f1b18f86f3ca98d6467da5ab218cf482f94f711cdb8d23704dbd4520a2934cc402bcd53ebcb3b655a260433e362891b07db9a7c6363c7176d799d47da8e0fe9332f8d6cd27cce87c4e7a64a6684c9267b96ecce393f61d129540d47beed1cee28d5167c9cce679ae3be3a6285f4e751ef2a3bceee7032b8758b7921a2399c2cca7421fba065d301802aefc1d0aedf1791a15d78503711ce5594b14af7bf76d28bcc12bd54ed195c67a63ec4f1809abdf82fff9824ec0db7a813ccf0d85eef616d83e7dab236263aa59ccdc968744958a2455d07b1bef659f2b5475e8b458977f75b06a3e7df79c3fde1a498685f62b8c3e5a93b390fe50a35dd11bc9c07460dee19ad8b5f7b1efc6efd91c7d0d2addbf623e7cecebc36421414f5b712005a8c254bf\",\"n\":\"5e9275a2ae3be3a50d0c7ad9d61ec3fdb5e3e246f4b66320\"}",
+        "{\"t\":\"Big secret\",\"r\":2,\"d\":\"803b0b5ce7f74c8b2eb9f65c2ef09ea2d0934e86c9843696d0dd08f274c2a3ac6f5dcc895ac7f66a2ccb3760e51e2dc5f96e5ca1dce1d95c313aa3d2ee25413008f128329d1d81fa84adb3e1cad6e406024b7291c3d85604630e08a5bced935d80b87f7c0e68f3e0e6a02ef17135d138c22606f53738273c65b022ae3a0aec29dc42bd1bea411135ecc344207005752e16bab1675086fd4c47539047cb2fc7c449a8da175172a0261daf31f3607110a19b625ae90ce1d8decc26187fa6c9dd761d4f4d5fc3acea424c2790467fe797020d0f27d352077b9a78986ce1e381d1478c1e2a525293964f7d0db308b5b56a52eda47daaac5d98fdaeca0aa980eca075214a84606daaeb3b97e7114837f0e9562e03597d50d4dec68014b5ab34e358e324054aec411be82caa5ee9df255338aaa3a731366dbc93584cc907977512962a8c25c021bdfd9185608982377f8b27e0d46554c194b8fb9045a9469a4622c85ae6fae41e8863b97348aadae96427596fd8dc9a783773da2041c946d7cd00a7a9b307561523a8a58cd0861248f11078b79db766b8a8fa51c207966c23c74c2fb83d61e1c6676802477abb571b5a1200a30e6665df54fcc9c27b85b68d7a2132adb5e7140cb743b182a6528643d2b41bc4ab85188de896791daa0899b41e59fa292f680a629bd740892484deae61ba5bb3a9c276b8c580fbbd479be08c9737c9e9c3acb68661da7d73be9f846ac7093f834b20da14356ae813f431f92055f7683d9b552b5c308d736b8d9a9b734b52121b5acfad83c714eb01c6e38ee30b9525782c8e58eac471413ef7989c1d51d8fbfb12b9a864549a56da978add4eb65b9f4f88451a9fd7f3a8153fbf6817b11dee2c65399eb3ddce882778c3482622b819d6799493baed79baf5a4a072581c3e3ec3bec1c81f968e2986c818f08d69a56f5413b421da3d20ebe70f41f0f305e0755e8ee2778b7d12d2ded1d20123a209b8b1820da809c6b3ece634bd7f33a4db0b770ab7cfa93488d63edb0b9fe3f5713adc72f4b2d4b913897b12ad228a7b355a3f38215bed92d1f647e97c2e4217db91773be58921e6434f663f7e08606e28ab11041912bf1b38e7331a38a48e0d9cb38c69ec1db5a9a0e0c2d9792a780e41512b261e8dcd41dc6016d3c92d6f861b3a67f47e9415af6eeba1f3534bcf62c403b3859ba94082d6384f15b7e710b9b10f2d1549df6f87ed47fff465f7eb13a88b2a620efc7b8f991ce50814302b08fbf8dec33ac55f7a5f421600e485d0c6a7f6502cc272d0135123721d1d700053eb5c8768a61f8b19140791c988934cbb53c461d757d7f3d6066ba0dfc90357043bfca5fe1970fcf901ba1db83ad22a34da000ee75fac428dcb03debab1ca5af586b97646b00eba81e61a5e7da21abae1dc09312592bc1860823e0b5f4b91c3c053ebc0e775f5a1a89fd355ffef32413f4acfd263cc9e8b28027f99ea7276652a86a682b0b5bfe440512cf79fef287f81c9c2287820a1be43bf706d975ec6c96e0047010a2\",\"n\":\"5e9275a2ae3be3a50d0c7ad9d61ec3fdb5e3e246f4b66320\"}"
+      ]
+    },
+    {
+      "name": "thr-3-of-5",
+      "passphrase": "sweep-three-five",
+      "required": 3,
+      "total": 5,
+      "expected": "Threshold three of five",
+      "shards": [
+        "{\"t\":\"Sweep35\",\"r\":3,\"d\":\"801589b389a476a1aae68c6cf0ef3b9b1b43f3e7a7bc9084469ca4fed44d8c0bab7336d01d81d27fcff5a339fcaed399626\",\"n\":\"3e5e6a7b4687416af5cb0b37ce466b3eb4b386b38bd4b636\"}",
+        "{\"t\":\"Sweep35\",\"r\":3,\"d\":\"802cb1d3545210b0a95d519c004f40a753f27b29e2239b2930cdb2927559830a134c2b510dd0696f1d21076debcb3c1c8de\",\"n\":\"3e5e6a7b4687416af5cb0b37ce466b3eb4b386b38bd4b636\"}",
+        "{\"t\":\"Sweep35\",\"r\":3,\"d\":\"80393860ddf6661103bbc941a2473e50ed0f76108bcfc3912b2f5dc00734161ce1c0524435c2e6ed6a81b09308356bf73d1\",\"n\":\"3e5e6a7b4687416af5cb0b37ce466b3eb4b386b38bd4b636\"}",
+        "{\"t\":\"Sweep35\",\"r\":3,\"d\":\"8047ae26327c44dec40aca64fcf1fa89035abe419c9d40950ae0b0cbbfdf6c2af1f36ab611ac2e7029d920f97bbcea3f859\",\"n\":\"3e5e6a7b4687416af5cb0b37ce466b3eb4b386b38bd4b636\"}",
+        "{\"t\":\"Sweep35\",\"r\":3,\"d\":\"80522795bbd8327f6eec52b95ef9847ebda7b378f571182d11025f99cdb2f93c037f13a329bea1f25e7997079842bdd4356\",\"n\":\"3e5e6a7b4687416af5cb0b37ce466b3eb4b386b38bd4b636\"}"
+      ]
+    },
+    {
+      "name": "thr-10-of-19",
+      "passphrase": "sweep-ten-nineteen",
+      "required": 10,
+      "total": 19,
+      "expected": "Threshold ten of nineteen",
+      "shards": [
+        "{\"t\":\"Sweep1019\",\"r\":10,\"d\":\"80123a8f43d77ff5ce1054373de4e2de2846d2710408d651619f7584d0c0d957c57eccd1966b6e38a263ee9e9ecdc80b712\",\"n\":\"c4ea9a33eba8be1bf0c5f7f7ffb637295c39cd0f1f556c14\"}",
+        "{\"t\":\"Sweep1019\",\"r\":10,\"d\":\"8024af6bbe76e045f005adf112e185ee366dbd15c0407ff1cec861a43f97a3245e7a76b2efa4979e02fd04ff059758965a0\",\"n\":\"c4ea9a33eba8be1bf0c5f7f7ffb637295c39cd0f1f556c14\"}",
+        "{\"t\":\"Sweep1019\",\"r\":10,\"d\":\"803c379ba7a0c530ab2498a489e96bd9d07ebbdc73872b4c86c2f3b27fcc37cccf9aabc5e2cae17976425076bf2269baefe\",\"n\":\"c4ea9a33eba8be1bf0c5f7f7ffb637295c39cd0f1f556c14\"}",
+        "{\"t\":\"Sweep1019\",\"r\":10,\"d\":\"8045fcd02044e908f793903d78675615faa8a28b8b9fd774638bafaeba52bb78b9f4fbe7af0d9820c60487d109befa1b5a9\",\"n\":\"c4ea9a33eba8be1bf0c5f7f7ffb637295c39cd0f1f556c14\"}",
+        "{\"t\":\"Sweep1019\",\"r\":10,\"d\":\"805e727a896d2f312256adb36aba784c4da6bdd3679fe898446db972af2d08c347b9dec7ec6e67f7d807574d196557bc9c4\",\"n\":\"c4ea9a33eba8be1bf0c5f7f7ffb637295c39cd0f1f556c14\"}",
+        "{\"t\":\"Sweep1019\",\"r\":10,\"d\":\"806f1aea3835028468f54831bd8324583503fd6cde8087d542b39a54797d63e9e629328c94a9d9c135e52b9e0432a18d0a2\",\"n\":\"c4ea9a33eba8be1bf0c5f7f7ffb637295c39cd0f1f556c14\"}",
+        "{\"t\":\"Sweep1019\",\"r\":10,\"d\":\"807f2e13431cf47caa9cae53e3d897f871ff25f59d34e2fd11761c6eb1d18b6ade8baa36126eae9a5bf4beff895e6d2d4e0\",\"n\":\"c4ea9a33eba8be1bf0c5f7f7ffb637295c39cd0f1f556c14\"}",
+        "{\"t\":\"Sweep1019\",\"r\":10,\"d\":\"808edad6525f82e44d18ad85032214d0bd5dece1eb617a1c3150d3d54c83586afde4f0f0b03a2d2e7805913ac9314242912\",\"n\":\"c4ea9a33eba8be1bf0c5f7f7ffb637295c39cd0f1f556c14\"}",
+        "{\"t\":\"Sweep1019\",\"r\":10,\"d\":\"80964ccb4e2b9ec1b8df244e51f7e6d0e391ea6116ab068d2ee81caf7e70edcbddcbb683ea99e27514bd8051ed829ffd06b\",\"n\":\"c4ea9a33eba8be1bf0c5f7f7ffb637295c39cd0f1f556c14\"}",
+        "{\"t\":\"Sweep1019\",\"r\":10,\"d\":\"80a7320137b30a5e581f2da718ed2f0b7d084bfb73d4ef576bb3642c25dfc850ae48b46620506c6376e222bedf58cf015af\",\"n\":\"c4ea9a33eba8be1bf0c5f7f7ffb637295c39cd0f1f556c14\"}",
+        "{\"t\":\"Sweep1019\",\"r\":10,\"d\":\"80b3b85a1d36da26988e67349676794eefaa68af1e687ab007401a71aeb09c1d02af3bd969488e8d24d78d7c65c215c4960\",\"n\":\"c4ea9a33eba8be1bf0c5f7f7ffb637295c39cd0f1f556c14\"}",
+        "{\"t\":\"Sweep1019\",\"r\":10,\"d\":\"80ce727bb918d7263d706788dffc535157419b5702fedf5f2ce001aa39abe2db9da416bb4a279c2c50d918d7f0e2a2df7ff\",\"n\":\"c4ea9a33eba8be1bf0c5f7f7ffb637295c39cd0f1f556c14\"}",
+        "{\"t\":\"Sweep1019\",\"r\":10,\"d\":\"80d53ea72c7842e3d5870e8a3354c5627e24efad95b50a9e58c0bb834fa9180d16d010587de2385389df1cde083691bac37\",\"n\":\"c4ea9a33eba8be1bf0c5f7f7ffb637295c39cd0f1f556c14\"}",
+        "{\"t\":\"Sweep1019\",\"r\":10,\"d\":\"80ef53137bcfaa1494c0d2136e134ff9bba2daa36dcc35eb149a69314c6ea16e35fe2c17d8259e3a5a378c36febaffd1380\",\"n\":\"c4ea9a33eba8be1bf0c5f7f7ffb637295c39cd0f1f556c14\"}",
+        "{\"t\":\"Sweep1019\",\"r\":10,\"d\":\"80f91ba5505f99cddf240545c7d90268a3c1382ea9af15a9dbcb79f9f0211607ed9cb689f47cd43cd235c95d187bc77e2cc\",\"n\":\"c4ea9a33eba8be1bf0c5f7f7ffb637295c39cd0f1f556c14\"}",
+        "{\"t\":\"Sweep1019\",\"r\":10,\"d\":\"810d94e37a688dcfe88c7f1cb8a62a234ca5a4d7d818561f8a298e1f641729c9e224be69e510fcdcc3073c6cfff9ff87ed7\",\"n\":\"c4ea9a33eba8be1bf0c5f7f7ffb637295c39cd0f1f556c14\"}",
+        "{\"t\":\"Sweep1019\",\"r\":10,\"d\":\"811f1e042e2718429e9492a68a5fa12e3f3ec412844a13f119af60f02d2fb1d92068f41bffdaf251f7b9525c7519daf4400\",\"n\":\"c4ea9a33eba8be1bf0c5f7f7ffb637295c39cd0f1f556c14\"}",
+        "{\"t\":\"Sweep1019\",\"r\":10,\"d\":\"81230436988e8b725403b18ad3608a05f300f5615d2e247fdaf8e316e43040e88d2ba08547001a2d56500f11c4502693a57\",\"n\":\"c4ea9a33eba8be1bf0c5f7f7ffb637295c39cd0f1f556c14\"}",
+        "{\"t\":\"Sweep1019\",\"r\":10,\"d\":\"8138dc269a601a8ea7f2e5ce215ab08fa4a581332c310c0823f6ff3730511ae00ff8b9a970ca4aaf3b5dc4a729019c662bd\",\"n\":\"c4ea9a33eba8be1bf0c5f7f7ffb637295c39cd0f1f556c14\"}"
+      ]
+    }
+  ],
+  "v1": [
+    {
+      "name": "empty",
+      "passphrase": "",
+      "required": 2,
+      "total": 3,
+      "expected": "",
+      "shards": [
+        "{\"v\":1,\"t\":\"\",\"r\":2,\"d\":\"8Abchf7dgv8z+JUvo64GNO0BtTV47fyVyyZhz+Ak93Reo\",\"n\":\"auWyGsktmLIHwA7dRS2Mmx+E0tV60Ja+\"}",
+        "{\"v\":1,\"t\":\"\",\"r\":2,\"d\":\"8AnNC/nPAY4XhSpbNyx8HdoMzRoJrLZwq7kpMBd82EVkT\",\"n\":\"auWyGsktmLIHwA7dRS2Mmx+E0tV60Ja+\"}",
+        "{\"v\":1,\"t\":\"\",\"r\":2,\"d\":\"8A8RjgcSg3Ekfb90lIJ6KTcLytD1b6ADp8wRZpWbEVWN6\",\"n\":\"auWyGsktmLIHwA7dRS2Mmx+E0tV60Ja+\"}"
+      ]
+    },
+    {
+      "name": "ascii",
+      "passphrase": "amazing-daring-panda-horror",
+      "required": 2,
+      "total": 3,
+      "expected": "Any questions?",
+      "shards": [
+        "{\"v\":1,\"t\":\"Very secret info\",\"r\":2,\"d\":\"8AWkXU5xyzoSpezlo3r4Fq+lRBuZ41FSfba8YJ1ZHaT4E\",\"n\":\"xyBrNxAwUwx+xiWiA0kCsvkVYrgU/k9S\"}",
+        "{\"v\":1,\"t\":\"Very secret info\",\"r\":2,\"d\":\"8AtIty0ok1F3f656G2Fx/cxB+61S0FigD0zKHaVIFc43s\",\"n\":\"xyBrNxAwUwx+xiWiA0kCsvkVYrgU/k9S\"}",
+        "{\"v\":1,\"t\":\"Very secret info\",\"r\":2,\"d\":\"8A7s7SPMWKeEGmwjc2gKiO0eQsDrwo/d3ubLyU6U7jhe0\",\"n\":\"xyBrNxAwUwx+xiWiA0kCsvkVYrgU/k9S\"}"
+      ]
+    },
+    {
+      "name": "unicode-emoji",
+      "passphrase": "correct-horse-battery-staple",
+      "required": 2,
+      "total": 3,
+      "expected": "Текст 🍌 secret",
+      "shards": [
+        "{\"v\":1,\"t\":\"\\u042d\\u0442\\u043e \\u0441\\u0435\\u043a\\u0440\\u0435\\u0442 \\ud83d\\udd10\",\"r\":2,\"d\":\"8AamrOUKqyNy8xWG8rVx7O92PbYby0ywioZROSGHZvrJzOQwJmybTePkqcYbTMp/wyQ==\",\"n\":\"EOexZ8wSJSnFWwFmvZyhtuZ6IeUtBebL\"}",
+        "{\"v\":1,\"t\":\"\\u042d\\u0442\\u043e \\u0441\\u0435\\u043a\\u0440\\u0435\\u0442 \\ud83d\\udd10\",\"r\":2,\"d\":\"8Ak9LcoRJjaVll8GgJVahrGvPMOA/QC36ZcStFZ4oncqTwSLiyE5PgQy6LtomjgxClA==\",\"n\":\"EOexZ8wSJSnFWwFmvZyhtuZ6IeUtBebL\"}",
+        "{\"v\":1,\"t\":\"\\u042d\\u0442\\u043e \\u0441\\u0435\\u043a\\u0440\\u0435\\u0442 \\ud83d\\udd10\",\"r\":2,\"d\":\"8A+bgS8bjRXnZUqFfXVAcKvIE8MKPMdmy0vQH1cuMd+I4Yji7+Z071l/KG+51EX0sVA==\",\"n\":\"EOexZ8wSJSnFWwFmvZyhtuZ6IeUtBebL\"}"
+      ]
+    },
+    {
+      "name": "json-breaking-chars",
+      "passphrase": "p@ss-with-\"quote\"",
+      "required": 2,
+      "total": 3,
+      "expected": "He said \"hi\"\n\tand left\\ {x:1}",
+      "shards": [
+        "{\"v\":1,\"t\":\"Title \\\"with\\\" \\\\quotes\",\"r\":2,\"d\":\"8AUn4sWxiLTOCjMy7/NdFmTbLQx1dLSLLR8xxRgfDIt5xsSh0Rd/00WVLNSigF1AJAQ==\",\"n\":\"llqC3+fJdmAAhUfWHjSCM4MQTN5gOCxJ\"}",
+        "{\"v\":1,\"t\":\"Title \\\"with\\\" \\\\quotes\",\"r\":2,\"d\":\"8ApLtfDEa4s1E9oNQ7eURC3fdZJRXQxek7C/DzbElUo9q2foaDZXrVyr4Ja4EhBOVNA==\",\"n\":\"llqC3+fJdmAAhUfWHjSCM4MQTN5gOCxJ\"}",
+        "{\"v\":1,\"t\":\"Title \\\"with\\\" \\\\quotes\",\"r\":2,\"d\":\"8A9sVzPEyp2wGK00J4gDWjkgkeRhRkgSBfoWttCiMiUtjCrTLNVgV3uRi3ieT9dnhJw==\",\"n\":\"llqC3+fJdmAAhUfWHjSCM4MQTN5gOCxJ\"}"
+      ]
+    },
+    {
+      "name": "long-1024",
+      "passphrase": "five-word-default-passphrase-here",
+      "required": 2,
+      "total": 3,
+      "expected": "🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌🍌xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "shards": [
+        "{\"v\":1,\"t\":\"Big secret\",\"r\":2,\"d\":\"8AZuYsd4ss25ZdSO1rgetG/IS/amBsCnOGxcnVkLJV4TjIwcanbwWxftAEGZbxKMDwUYFraanwT/R9QVYgh88Hhjl5Ma7GU8GwjjDdDltdbwKlEgZeBf0t0wxTStjvo4P8yqEe5hkIrbk9pkSi0KMABH5oHO281HXKJVWeK9U9rvfl+V2RntqxcgeWfUVbO2dFufLKVxbAa5Py3zvOv+rWBPONEU8lKGCu/pKl8jKZuB2crHQeqFv1mr3DAHrdAMmv1VNL0mqlofllPQfsjLq3FiUrRNL1162gpjPOGm8oIeKQ32s5cgYaQfmhQhF1pjHpUHx6BlfWOSCqU+QFDwAojYSQGX59r0DRO5qeRr8fqbUe3zCeVtODqsd1tlXSOtrZ6IfMbQaMhjqzIq0o8Lk7hZjCYAKwZnoI3Ua2xOpAB7Bjzxw5xk/4GqywFIvweuAb02E5sqpDUAQ1ZGN+tT9dwVJBdrqYaowL1BDwzmZMwIhWxCZkfsqzeR9jNuQtIapeXOakgEZQeZRgqoyyI2AdOT4sabX0Ea7WgMTJTiiVUh/kF0WHX1WPdsNT+T+7ZIs9VJ+hn+jsHfZOXNAc+58wWyUnO0P5nk9pqYccrAFEc8aaoLGA6Fa81vTIrnXEnCOBxNUrJNvNbwYLxfyg2JKLMxJ+UFy0UpcLts0X7ag/62YIFU480+l8oI3UGdlX7lV/VpmD8ar+JR9pCqnPyz96R2aBh80QpIOKJA1IoMBUtxfmZ4BrM95HRR2x51qz5lFGVLR6lHcR+RVEecjPIxcJFOh8Kxrd17lqXj0uAEqZTvH4ROQhal4v94ok/isBCmh0KFmRbA8gweQwE//3j9BTQDC2/hfg7II/skK+bQZh8zApX76pXagHpVlxy+wOaqao7ybm5qEUr7qwH4uYM949ITjEj9lR5uQ48eDSDEd6shp1N+9Xh8rdEoZIcKHV6b3SHTmIZpKw46pt/etZMpQG1cNAXZ3Znl8U1a6/nsmAXHUZdgC9XqC3+IsdKSsMqBF1PrHKdCkuztpbbPepR54tQAo1JrLsppGp3jBk14s96jAXWEVOj+l+178v980yi8kPcdByiAR4y0jISdMmFBihayRv4t8Xnl4n9qlayT/MLKEgDB0D0d9vcI3aVBt0TAKEQuAWweseYA+KdMe1rwFmLypj+7nlGvHHnDwDDNdUy73J3CBI/Mi1smJt6oia5P/Egy20FlgStMdXTRJbVvAyQedfMIUoLsg9GNmVAW7OBO1NJZBQpIEpY+FHGY2BhOEofKm0BIab4ReL/jIxbajNnz8SOTkZrM/mKfo+ylMiAHB+muj5mW7hvbG0fyvaqF+QcCooduvHpSpPOkxv3En+OQ1ktR1PyFAK5p9IvC/HxbwfV72fMlNBUtfJWsNfhmiNEBoP3D13UiwM24PcB4FUOfm6PrWzEj0AZ9W5zdBCZiY\",\"n\":\"XpJ1oq4746UNDHrZ1h7D/bXj4kb0tmMg\"}",
+        "{\"v\":1,\"t\":\"Big secret\",\"r\":2,\"d\":\"8Aistf6FYe9yy6kZ3QQ5HNvonbIAatEmyBj3bkUvVguf+LSFcOpBeH1lERTpU8W1xMzojRfpAv71yCyEV0v+KD0rnPtDkNjf/DiTOKOfh1A4zKJeQkcwqsA4GZ2MWZOY9d19AE9l0MFIteNSbX9zSyrWihkOfNGJA7McUICnT2I5Hdcva1SShnc4hwX6ExIPf2432WyJ1MPFoQDi79nOZSlAiZW2Mdd2eZHm76O7yPOvWgC+wlEP88ZYqTAmhZ73MbyqZG438vftfgXxb2NI9XpTBFSabJ0QhAolADZ7DTolqPMnvT89auDVL5ERUFjXUa0RBi6uaasXbKlacA7GKKgX1RblFgrTkY7Ar/sN3bgD6EmxQN0a9W1RgHIbMhTKQ3S94MM3s2qMM/xjRLsW9iCx7HhU9zWOyNWzGIXBpU/NNux2gw7mFDTmN3OsdBbrF3Fko6IWc4yZ/OhU+LlC5TFpTY/GwFgc2Vl1WMvEDSgzbgHKOBF7m7mBuk6HwVQSCmnaSMqlN2laqnmNf80IA8UoxBpyjETHj5tokvlLyrGgMWbJezXAdUpPpbhMAyEY+YXzCQld1ig8GausSROMB1keNLtjH26avim9YlOhjZIbpwo3SzAR6QFOkST38V8ucAEff5ar3mIVgfBrsV0hNMbQQImRNYE2Q3AIWgp8SIAprMPhJatPu0VIRTUf09VaKG6hMZR4iM+RczM5Ub1u8weE2Yq0WE2TjLzv2P64xlg9bRfuskYBaklMfdOhekjBvLjAvj0xwOWRvxdKugwBAdRcJvb9YzPqPnknETFd+MhcrCfRFAv1zJWeZiLTBswl7nIUjAeqCDE+CTmqi397zcluCS4WTly9zEGC8vXaeV876znB2gKiEVYv64SSP71Sidz1ev/ZLyBf7/rk/QWPN5ttFTfOLGHZdYt3UA6bYNXCK3SEC/6Ay5sWwmkYoTTG9VHj0yiFgM1IyvnR2wPFdqRNoO9viF+BZmJBhBdfi8rKpLY06QaMXoCO1rO2bcsJoiwk2iz58Xk+4KBJqT8BbzO9D2kqPkImEofOCVxQ20fGxj4bzypjWRn2lqyGM9IL5T3Ec240jcE29RSCik0zEArzVPryztlWiYEM+NiiRsH25p8Y2PHF215nUfajg/pMy+NbNJ8zofE56ZKZoTJJnuW7M45P2HRKVQNR77tHO4o1RZ8nM5nmuO+OmKF9OdR7yo7zu5wMrh1i3khojmcLMp0IfugZdMBgCrvwdCu3xeRoV14UDcRzlWUsUr3v3bSi8wSvVTtGVxnpj7E8YCavfgv/5gk7A23qBPM8Nhe72Ftg+fasjYmOqWczclodElYokVdB7G+9lnytUdei0WJd/dbBqPn33nD/eGkmGhfYrjD5ak7OQ/lCjXdEbycB0YN7hmti197Hvxu/ZHH0NKt2/Yj587OvDZCFBT1txIAWowlS/\",\"n\":\"XpJ1oq4746UNDHrZ1h7D/bXj4kb0tmMg\"}",
+        "{\"v\":1,\"t\":\"Big secret\",\"r\":2,\"d\":\"8A7C1zn90yLLrn2XC7wnqLQk06GyYQ2ltDdCPJ0wqOsb13MiVrH9mosyzdg5R4txfluXKHc4dlcMTqj0u4lQTAI8SgynR2B+oSts+HK1uQGAktykcPYVgRjDgilvO2TXYC4f3wOaPPg5qAu8XE10TjCJgb1NzgnPGWwIq46Cuwp3EK9G+pBETXsw0QgcAV1Lha6sWdQhv1MR1OQR8svx8RJqNoXUXKgJh2vMfNgcRChm2Ja6Qzh2N7MJhh/psnddh1PTV/DrOpCTCeQRn/nlwINDyfTUgd7mniYbOHjgdFHjB4qUlKTlk99DbMItbVqUu2kfaqsXZj9rsoKqYDsoHUhSoRgbarrO5fnEUg38OlWLgNZfVDU3saAFLWrNONY4yQFSuxBG+gsql7p3yVTOKqjpzE2bbyTWEzJB5d1EpYqjCXAIb39kYVgiYI3f4sn4NRlVMGUuPuQRalGmkYiyFrm+uQeiGO5c0iq2ulkJ1lv2NyaeDdz2iBByUbXzQCnqbMHVhUjqKWM0IYSSPEQeLedt2a4qPpRwgeWbCPHTC+4PWHhxmdoAkd6u1cbWhIAow5mZd9U/MnCe4W2jXohMq215xQMt0OxgqZShkPStBvEq4UYjeiWeR2qCJm0Hln6KS9oCmKb10CJJITermG6W7Opwna4xYD7vUeb4IyXN8npw6y2hmHafXO+n4Rqxwk/g0sg2hQ1augT9DH5IFX3aD2bVStcMI1za42am3NLUhIbWs+tg8cU6wHG447jC5UleCyOWOrEcUE+95icHVHY+/sSuahkVJpW2peK3U62W59PiEUan9fzqBU/v2gXsR3uLGU5nrPdzogneMNIJiK4GdZ5lJO67Xm69aSgclgcPj7DvsHIH5aOKYbIGPCNaaVvVBO0Ido9IOvnD0Hw8wXgdV6O4neLfRLS3tHSASOiCbixgg2oCcaz7OY0vX8zpNsLdwq3z6k0iNY+2wuf4/VxOtxy9LLUuROJexKtIop7NVo/OCFb7ZLR9kfpfC5CF9uRdzvliSHmQ09mP34IYG4oqxEEGRK/GzjnMxo4pI4NnLOMaewdtamg4MLZeSp4DkFRKyYejc1B3GAW08ktb4YbOmf0fpQVr27rofNTS89ixAOzhZupQILWOE8Vt+cQubEPLRVJ32+H7Uf/9GX36xOoiypiDvx7j5kc5QgUMCsI+/jewzrFX3pfQhYA5IXQxqf2UCzCctATUSNyHR1wAFPrXIdoph+LGRQHkcmIk0y7U8Rh11fX89YGa6DfyQNXBDv8pf4ZcPz5AboduDrSKjTaAA7nX6xCjcsD3rqxylr1hrl2RrAOuoHmGl59ohq64dwJMSWSvBhggj4LX0uRw8BT68DndfWhqJ/TVf/vMkE/Ss/SY8yeiygCf5nqcnZlKoamgrC1v+RAUSz3n+8of4HJwih4IKG+Q79wbZdexsluAEcBCi\",\"n\":\"XpJ1oq4746UNDHrZ1h7D/bXj4kb0tmMg\"}"
+      ]
+    },
+    {
+      "name": "thr-3-of-5",
+      "passphrase": "sweep-three-five",
+      "required": 3,
+      "total": 5,
+      "expected": "Threshold three of five",
+      "shards": [
+        "{\"v\":1,\"t\":\"Sweep35\",\"r\":3,\"d\":\"8AVibOJpHahquaMbPDvO5sbQ/Pnp7yQhEacpP7UTYwLq3M20B2B0n/P9aM5/K7TmWJg==\",\"n\":\"Pl5qe0aHQWr1yws3zkZrPrSzhrOL1LY2\"}",
+        "{\"v\":1,\"t\":\"Sweep35\",\"r\":3,\"d\":\"8AssdNUUhCwqV1RnABPQKdT8nsp4iObKTDNspJ1WYMKE0wrUQ3QaW8dIQdt68s8HI3g==\",\"n\":\"Pl5qe0aHQWr1yws3zkZrPrSzhrOL1LY2\"}",
+        "{\"v\":1,\"t\":\"Sweep35\",\"r\":3,\"d\":\"8A5OGDd9mYRA7vJQaJHPlDtD3YQi8/DkSsvXcAHNBYc4cBSRDXC5u1qgbCTCDVr9z0Q==\",\"n\":\"Pl5qe0aHQWr1yws3zkZrPrSzhrOL1LY2\"}",
+        "{\"v\":1,\"t\":\"Sweep35\",\"r\":3,\"d\":\"8BHriYyfETexArKZPzx+okDWr5BnJ1AlQrgsMu/32wq8fNqthGsLnAp2SD5e7zqP4WQ==\",\"n\":\"Pl5qe0aHQWr1yws3zkZrPrSzhrOL1LY2\"}",
+        "{\"v\":1,\"t\":\"Sweep35\",\"r\":3,\"d\":\"8BSJ5W72DJ/buxSuV75hH69p7N49XEYLRECX5nNsvk8A38Toym+ofJeeZcHmEK91DVg==\",\"n\":\"Pl5qe0aHQWr1yws3zkZrPrSzhrOL1LY2\"}"
+      ]
+    },
+    {
+      "name": "thr-10-of-19",
+      "passphrase": "sweep-ten-nineteen",
+      "required": 10,
+      "total": 19,
+      "expected": "Threshold ten of nineteen",
+      "shards": [
+        "{\"v\":1,\"t\":\"Sweep1019\",\"r\":10,\"d\":\"8ASOo9D13/1zhBUNz3k4t4oRtJxBAjWUWGfdYTQwNlXxX7M0ZZrbjiiY+6ens3IC3Eg==\",\"n\":\"xOqaM+uovhvwxff3/7Y3KVw5zQ8fVWwU\"}",
+        "{\"v\":1,\"t\":\"Sweep1019\",\"r\":10,\"d\":\"8Akr2u+duBF8AWt8RLhhe42bb0VwEB/8c7IYaQ/l6MkXnp2su+kl54C/QT/BZdYlloA==\",\"n\":\"xOqaM+uovhvwxff3/7Y3KVw5zQ8fVWwU\"}",
+        "{\"v\":1,\"t\":\"Sweep1019\",\"r\":10,\"d\":\"8A8N5unoMUwqySYpInpa9nQfrvcc4crTIbC87J/zDfMz5qrxeLK4Xl2QlB2vyJpuu/g==\",\"n\":\"xOqaM+uovhvwxff3/7Y3KVw5zQ8fVWwU\"}",
+        "{\"v\":1,\"t\":\"Sweep1019\",\"r\":10,\"d\":\"8BF/NAgROkI95OQPXhnVhX6qKKLi5/XdGOLr666Urt4ufT7568NmCDGBIfRCb76G1qQ==\",\"n\":\"xOqaM+uovhvwxff3/7Y3KVw5zQ8fVWwU\"}",
+        "{\"v\":1,\"t\":\"Sweep1019\",\"r\":10,\"d\":\"8BecnqJbS8xIlats2q6eExNpr3TZ5/omERtuXKvLQjDR7nex+xuZ/fYB1dNGWVXvJxA==\",\"n\":\"xOqaM+uovhvwxff3/7Y3KVw5zQ8fVWwU\"}",
+        "{\"v\":1,\"t\":\"Sweep1019\",\"r\":10,\"d\":\"8BvGuo4NQKEaPVIMb2DJFg1A/1s3oCH1UKzmlR5fWPp5ikyjJSp2cE15SueBDKhjQog==\",\"n\":\"xOqaM+uovhvwxff3/7Y3KVw5zQ8fVWwU\"}",
+        "{\"v\":1,\"t\":\"Sweep1019\",\"r\":10,\"d\":\"8B/LhNDHPR8qpyuU+PYl/hx/yX1nTTi/RF2HG6x0Ytq3ouqNhJurppb9L7/iV5tLU4A==\",\"n\":\"xOqaM+uovhvwxff3/7Y3KVw5zQ8fVWwU\"}",
+        "{\"v\":1,\"t\":\"Sweep1019\",\"r\":10,\"d\":\"8CO2tZSX4LkTRithQMiFNC9Xezh62F6HDFQ09VMg1hq/eTw8LA6LS54BZE6yTFCQpEg==\",\"n\":\"xOqaM+uovhvwxff3/7Y3KVw5zQ8fVWwU\"}",
+        "{\"v\":1,\"t\":\"Sweep1019\",\"r\":10,\"d\":\"8CWTMtOK57BuN8kTlH35tDjkephFqsGjS7oHK9+cO3L3cu2g+qZ4nUUvYBR7YKf/Qaw==\",\"n\":\"xOqaM+uovhvwxff3/7Y3KVw5zQ8fVWwU\"}",
+        "{\"v\":1,\"t\":\"Sweep1019\",\"r\":10,\"d\":\"8CnMgE3swpeWB8tpxjtLwt9CEv7c9TvV2uzZCwl38hQrki0ZiBQbGN24iK+31jPAVrw==\",\"n\":\"xOqaM+uovhvwxff3/7Y3KVw5zQ8fVWwU\"}",
+        "{\"v\":1,\"t\":\"Sweep1019\",\"r\":10,\"d\":\"8CzuFodNtommI5nNJZ2eU7vqmivHmh6sAdAGnGusJwdAq872WlIjo0k1418ZcIVxJYA==\",\"n\":\"xOqaM+uovhvwxff3/7Y3KVw5zQ8fVWwU\"}",
+        "{\"v\":1,\"t\":\"Sweep1019\",\"r\":10,\"d\":\"8DOcnu5GNcmPXBniN/8U1FXQZtXAv7fXyzgAao5q+LbnaQWu0onnCxQ2RjX8OKi33/w==\",\"n\":\"xOqaM+uovhvwxff3/7Y3KVw5zQ8fVWwU\"}",
+        "{\"v\":1,\"t\":\"Sweep1019\",\"r\":10,\"d\":\"8DVPqcseELj1YcOijNUxWJ+JO+tlbUKnljAu4NPqRgNFtAQWH3iOFOJ3xzeCDaRusNw==\",\"n\":\"xOqaM+uovhvwxff3/7Y3KVw5zQ8fVWwU\"}",
+        "{\"v\":1,\"t\":\"Sweep1019\",\"r\":10,\"d\":\"8DvUxN7z6oUlMDSE24TT/m7otqjbcw16xSaaTFMbqFuNf4sF9glnjpaN4w2/rr/0TgA==\",\"n\":\"xOqaM+uovhvwxff3/7Y3KVw5zQ8fVWwU\"}",
+        "{\"v\":1,\"t\":\"Sweep1019\",\"r\":10,\"d\":\"8D5G6VQX5nN3yQFRcfZAmijwTguqa8VqdvLefnwIRYH7Zy2ifR81DzSNcldGHvHfizA==\",\"n\":\"xOqaM+uovhvwxff3/7Y3KVw5zQ8fVWwU\"}",
+        "{\"v\":1,\"t\":\"Sweep1019\",\"r\":10,\"d\":\"8ENlON6aI3P6Ix/HLimKiNMpaTX2BhWH4opjh9kFynJ4iS+aeUQ/NzDBzxs//n/h+1w==\",\"n\":\"xOqaM+uovhvwxff3/7Y3KVw5zQ8fVWwU\"}",
+        "{\"v\":1,\"t\":\"Sweep1019\",\"r\":10,\"d\":\"8EfHgQuJxhCnpSSpopfoS4/PsQShEoT8RmvYPAtL7HZIGj0G//a8lH3uVJcdRna9EAA==\",\"n\":\"xOqaM+uovhvwxff3/7Y3KVw5zQ8fVWwU\"}",
+        "{\"v\":1,\"t\":\"Sweep1019\",\"r\":10,\"d\":\"8EjBDaYjotyVAOxitNgigXzAPVhXS4kf9r44xbkMEDojSughUcAGi1WUA8RxFAmk6Vw==\",\"n\":\"xOqaM+uovhvwxff3/7Y3KVw5zQ8fVWwU\"}",
+        "{\"v\":1,\"t\":\"Sweep1019\",\"r\":10,\"d\":\"8E43CaaYBqOp/LlziFasI+kpYEzLDEMCCP2/zcwURrgD/i5qXDKSq87XcSnKQGcZivQ==\",\"n\":\"xOqaM+uovhvwxff3/7Y3KVw5zQ8fVWwU\"}"
+      ]
+    }
+  ]
+}
