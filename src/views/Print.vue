@@ -13,8 +13,8 @@
               id="totalShards"
               v-model.number="totalShards"
               type="number"
-              min="3"
-              max="255"
+              :min="minShards"
+              :max="maxShards"
               step="1"
             />
           </p>
@@ -65,14 +65,17 @@
 
 <script lang="ts">
 import crypto, { Shard } from "../util/crypto";
-import { defaultThreshold, isValidShardCount } from "../util/shards";
+import {
+  MAX_SHARDS,
+  MIN_SHARDS,
+  isValidShardCount,
+  isValidThreshold
+} from "../util/shards";
 import ShardInfo from "../components/ShardInfo.vue";
 
 import Vue from "vue";
 
 type PrintData = {
-  title: string;
-  nonce: string;
   shards: Shard[];
   qrCodes: Set<string>;
   totalShards?: number;
@@ -85,8 +88,6 @@ export default Vue.extend({
   components: { ShardInfo },
   data(): PrintData {
     return {
-      title: "",
-      nonce: "",
       shards: [],
       qrCodes: new Set(),
       totalShards: undefined,
@@ -95,6 +96,35 @@ export default Vue.extend({
     };
   },
   computed: {
+    minShards(): number {
+      return MIN_SHARDS;
+    },
+    maxShards(): number {
+      return MAX_SHARDS;
+    },
+    // The first shard scanned is both the reference every later shard is checked
+    // against and the source of everything on the reprinted sheet that is not
+    // the shard itself. `undefined` until something has been scanned.
+    firstShard(): Shard | undefined {
+      return this.shards.length > 0 ? this.shards[0] : undefined;
+    },
+    title(): string {
+      return this.firstShard === undefined ? "" : this.firstShard.title;
+    },
+    // Read from the shard payload, never derived from the announced total.
+    // `crypto.share()` wrote the real threshold into every shard's `r` field and
+    // `crypto.reconstruct()` treats that record as authoritative; deriving it
+    // instead from the answer to "how many shards have you generated?" printed a
+    // confidently wrong "you need N more" onto the new sheets whenever the user
+    // misremembered the original total — the normal case, since they are
+    // reprinting precisely because the paper trail is incomplete (finding F17).
+    //
+    // Still `undefined` until known, per the contract the template guards on.
+    threshold(): number | undefined {
+      return this.firstShard === undefined
+        ? undefined
+        : this.firstShard.requiredShards;
+    },
     needMoreShards(): boolean {
       // Strictly "fewer than": scanning more codes than announced must not keep
       // the scanner open (and must not make `remainingCodes` go negative).
@@ -106,11 +136,6 @@ export default Vue.extend({
       } else {
         return Math.max(0, this.totalShards - this.shards.length);
       }
-    },
-    // `undefined` until a valid count has been entered, so "not asked yet" stays
-    // distinguishable from a real threshold; the template guards on it.
-    threshold(): number | undefined {
-      return isValidShardCount(this.totalShards) ? defaultThreshold(this.totalShards) : undefined;
     }
   },
   mounted: function() {
@@ -124,6 +149,7 @@ export default Vue.extend({
         return;
       }
       if (this.qrCodes.has(result)) {
+        this.$eventHub.$emit("showWarn", "Shard already seen");
         return;
       }
       let parsed;
@@ -134,18 +160,41 @@ export default Vue.extend({
         return;
       }
 
-      if (this.title && this.title !== parsed.title) {
-        this.$eventHub.$emit("showError", "title mismatch!");
+      // This shard's `r` is what gets printed onto its sheet, so it has to be a
+      // usable count before the shard is accepted at all. No shard any released
+      // version produced can fail this; a corrupt or hand-made payload can.
+      if (!isValidThreshold(parsed.requiredShards)) {
+        this.$eventHub.$emit("showError", "no usable shard threshold!");
         return;
-      } else {
-        this.title = parsed.title;
       }
-      if (this.nonce && this.nonce !== parsed.nonce) {
-        this.$eventHub.$emit("showError", "nonce mismatch!");
-        return;
-      } else {
-        this.nonce = parsed.nonce;
+
+      // The cross-shard agreement `crypto.reconstruct()` enforces, applied here
+      // at scan time: shards that could never be combined must not end up on one
+      // batch of reprinted sheets under a single "you need N more" annotation.
+      //
+      // Compared against the first scanned shard, gated on *having* one, rather
+      // than against accumulated fields gated on their own truthiness — the
+      // latter skipped the check entirely for a split with an empty title.
+      const first = this.firstShard;
+      if (first !== undefined) {
+        if (first.title !== parsed.title) {
+          this.$eventHub.$emit("showError", "title mismatch!");
+          return;
+        }
+        if (first.nonce !== parsed.nonce) {
+          this.$eventHub.$emit("showError", "nonce mismatch!");
+          return;
+        }
+        if (first.requiredShards !== parsed.requiredShards) {
+          this.$eventHub.$emit("showError", "threshold mismatch!");
+          return;
+        }
+        if (first.version !== parsed.version) {
+          this.$eventHub.$emit("showError", "version mismatch!");
+          return;
+        }
       }
+
       this.qrCodes.add(result);
       this.shards.push(parsed);
     },
@@ -156,7 +205,10 @@ export default Vue.extend({
       if (isValidShardCount(this.totalShards)) {
         this.numberEntered = true;
       } else {
-        this.$eventHub.$emit("showError", "Please enter a whole number of shards between 3 and 255.");
+        this.$eventHub.$emit(
+          "showError",
+          `Please enter a whole number of shards between ${MIN_SHARDS} and ${MAX_SHARDS}.`
+        );
       }
     },
     toggleMode: function() {

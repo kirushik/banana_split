@@ -61,14 +61,12 @@
 
 <script lang="ts">
 import crypto, { Shard } from "../util/crypto";
+import { isValidThreshold } from "../util/shards";
 import Vue from "vue";
 
 type CombineData = {
-  title: string;
-  nonce: string;
   shards: Shard[];
   qrCodes: Set<string>;
-  requiredShards?: number;
   passphrase: string;
   recoveredSecret?: string;
   PLACEHOLDER_QR_DATA: string;
@@ -78,25 +76,42 @@ export default Vue.extend({
   name: "Combine",
   data(): CombineData {
     return {
-      title: "",
-      nonce: "",
       shards: [],
       qrCodes: new Set(),
-      requiredShards: undefined,
       passphrase: "",
       recoveredSecret: undefined,
       PLACEHOLDER_QR_DATA: ""
     };
   },
   computed: {
+    // Everything shared across shards is derived from the first one scanned
+    // rather than accumulated into its own field, so there is a single answer to
+    // "what split are we recovering?" and no way for the guards in `onDecode` to
+    // drift from what the view actually displays.
+    firstShard(): Shard | undefined {
+      return this.shards.length > 0 ? this.shards[0] : undefined;
+    },
+    title(): string {
+      return this.firstShard === undefined ? "" : this.firstShard.title;
+    },
+    // How many shards this split needs — as recorded in the payload, which is
+    // what `crypto.reconstruct()` will hold us to.
+    requiredShards(): number | undefined {
+      return this.firstShard === undefined
+        ? undefined
+        : this.firstShard.requiredShards;
+    },
     needMoreShards(): boolean {
-      return !this.requiredShards || this.shards.length < this.requiredShards;
+      return (
+        this.requiredShards === undefined ||
+        this.shards.length < this.requiredShards
+      );
     },
     remainingCodes(): number {
-      if (!this.requiredShards) {
+      if (this.requiredShards === undefined) {
         return 0;
       } else {
-        return this.requiredShards - this.shards.length;
+        return Math.max(0, this.requiredShards - this.shards.length);
       }
     }
   },
@@ -122,27 +137,40 @@ export default Vue.extend({
         return;
       }
 
-      if (this.title && this.title !== parsed.title) {
-        this.$eventHub.$emit("showError", "title mismatch!");
+      // The scanner stays open until `requiredShards` shards have been read, so
+      // a payload whose `r` is not a usable count would otherwise leave the view
+      // scanning forever with nothing to show for it.
+      if (!isValidThreshold(parsed.requiredShards)) {
+        this.$eventHub.$emit("showError", "no usable shard threshold!");
         return;
-      } else {
-        this.title = parsed.title;
       }
-      if (this.nonce && this.nonce !== parsed.nonce) {
-        this.$eventHub.$emit("showError", "nonce mismatch!");
-        return;
-      } else {
-        this.nonce = parsed.nonce;
+
+      // Every cross-shard agreement `crypto.reconstruct()` enforces, checked
+      // here at scan time so a mismatch surfaces on the offending shard instead
+      // of after the whole batch plus a passphrase has been entered. Compared
+      // against the first scanned shard, gated on *having* one: the previous
+      // `if (this.title && …)` form silently skipped the title check for a split
+      // whose title is empty, which Share.vue allows.
+      const first = this.firstShard;
+      if (first !== undefined) {
+        if (first.title !== parsed.title) {
+          this.$eventHub.$emit("showError", "title mismatch!");
+          return;
+        }
+        if (first.nonce !== parsed.nonce) {
+          this.$eventHub.$emit("showError", "nonce mismatch!");
+          return;
+        }
+        if (first.requiredShards !== parsed.requiredShards) {
+          this.$eventHub.$emit("showError", "threshold mismatch!");
+          return;
+        }
+        if (first.version !== parsed.version) {
+          this.$eventHub.$emit("showError", "version mismatch!");
+          return;
+        }
       }
-      if (
-        this.requiredShards &&
-        this.requiredShards !== parsed.requiredShards
-      ) {
-        this.$eventHub.$emit("showError", "requiredShards mismatch");
-        return;
-      } else {
-        this.requiredShards = parsed.requiredShards;
-      }
+
       this.qrCodes.add(result);
       this.shards.push(parsed);
     },

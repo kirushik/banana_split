@@ -37,14 +37,15 @@
           v-model.number="totalShards"
           :disabled="encryptionMode"
           type="number"
-          min="3"
-          max="255"
+          :min="minShards"
+          :max="maxShards"
           step="1"
         />
         to reconstruct
         <br />
         <span v-if="!shardCountValid" class="error-text">
-          Enter a whole number of shards between 3 and 255
+          Enter a whole number of shards between {{ minShards }} and
+          {{ maxShards }}
         </span>
       </p>
       <button
@@ -96,7 +97,12 @@
 <script lang="ts">
 import passPhrase from "../util/passPhrase";
 import crypto from "../util/crypto";
-import { defaultThreshold, isValidShardCount } from "../util/shards";
+import {
+  MAX_SHARDS,
+  MIN_SHARDS,
+  defaultThreshold,
+  isValidShardCount
+} from "../util/shards";
 
 import ShardInfo from "../components/ShardInfo.vue";
 import CanvasText from "../components/CanvasText.vue";
@@ -123,6 +129,12 @@ export default Vue.extend({
     };
   },
   computed: {
+    minShards(): number {
+      return MIN_SHARDS;
+    },
+    maxShards(): number {
+      return MAX_SHARDS;
+    },
     secretTooLong(): boolean {
       return this.secret.length > 1024;
     },
