@@ -57,7 +57,11 @@
     "experimentalDecorators": true,           /* Enables experimental support for ES7 decorators. */
     // "emitDecoratorMetadata": true,         /* Enables experimental support for emitting type metadata for decorators. */
 
-    "resolveJsonModule": true,
+    // NOTE: keep this the last *uncommented* entry comma-free. `tsc` tolerates
+    // trailing commas, but `vue-jest` loads this file by stripping comments and
+    // then running strict `JSON.parse` — with a trailing comma the SFC
+    // transformer dies with "Expected double-quoted property name in JSON".
+    "resolveJsonModule": true
     /* Advanced Options */
     // "declarationDir": "lib"                /* Output directory for generated declaration files. */
   }
